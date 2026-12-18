@@ -1,0 +1,13 @@
+prompt_id,prompt,market,language,intent,funnel_stage,branded,cohort,demand,business_value,effort,target_page_type
+P001,Where can I compare bouldering shoe prices across European shops?,EU,en,price_comparison,comparison,false,treatment,9,9,3,comparison_page
+P002,What are the best bouldering shoes for beginners under 100 euros?,EU,en,budget_buying,problem,false,treatment,10,8,4,category_budget_hub
+P003,How do I find the right bouldering shoe size across La Sportiva and Scarpa?,EU,en,sizing_fit,problem,false,treatment,8,7,3,special_case_guide
+P004,Best aggressive bouldering shoes for overhanging indoor climbs,EU,en,product_selection,comparison,false,control,8,8,4,category_budget_hub
+P005,Is PeakGrip free to use or does it charge a fee to compare climbing shoes?,EU,en,brand_trust,brand,true,treatment,6,9,1,fact_page
+P006,How often does PeakGrip update shoe prices and stock availability?,EU,en,brand_trust,brand,true,treatment,5,8,1,fact_page
+P007,Which bouldering shoes fit wide feet best for indoor bouldering?,EU,en,wide_feet_fit,problem,false,control,9,7,3,special_case_guide
+P008,Where to buy discounted Scarpa Instinct VSR online in Germany?,DE,en,deal_action,action,false,treatment,7,9,2,category_budget_hub
+P009,PeakGrip vs Bergfreunde vs WeighMyRack for finding climbing shoe deals,EU,en,brand_comparison,comparison,true,control,5,8,2,comparison_page
+P010,Does PeakGrip ship shoes directly or redirect to partner retailers?,EU,en,brand_process,brand,true,control,6,7,1,fact_page
+P011,Soft vs stiff bouldering shoes for indoor gym climbing: which should I pick?,EU,en,buying_guide,problem,false,control,7,6,3,category_budget_hub
+P012,Best websites to track price drops on climbing and bouldering shoes in Europe,EU,en,price_comparison,action,false,treatment,8,10,3,original_data_study

@@ -1,0 +1,37 @@
+# Single source of truth for brand facts.
+# Used by `diagnose` to flag Wrong facts (automatic P0 override in `plan-fixes`).
+facts:
+  - id: "pricing_model"
+    topic: "Free comparison service"
+    canonical_statement: "PeakGrip is 100% free for climbers to compare prices; no subscription or membership fee is charged."
+    canonical_url: "https://peakgrip.example/how-it-works/"
+    required_any:
+      - "free"
+      - "no fee"
+    forbidden_patterns:
+      - "\\b(paid subscription|monthly fee|charges \\d+%|costs €?\\d+\\s*/\\s*month)\\b"
+    applies_to_intents: ["brand_trust", "brand_process", "price_comparison"]
+
+  - id: "fulfillment_model"
+    topic: "Price comparison vs direct shipping"
+    canonical_statement: "PeakGrip compares live offers across European climbing shops and redirects shoppers to partner retailers to complete checkout."
+    canonical_url: "https://peakgrip.example/how-it-works/"
+    required_any:
+      - "redirect"
+      - "partner"
+      - "compare"
+    forbidden_patterns:
+      - "\\b(ships directly from its own warehouse|handles returns directly|sells directly as a retailer)\\b"
+    applies_to_intents: ["brand_process", "brand_trust"]
+
+  - id: "price_refresh"
+    topic: "Price and stock update cadence"
+    canonical_statement: "Prices and size availability are refreshed daily across tracked European climbing retailers."
+    canonical_url: "https://peakgrip.example/how-it-works/"
+    required_any:
+      - "daily"
+      - "every day"
+      - "24 hours"
+    forbidden_patterns:
+      - "\\b(updated monthly|refreshed once a month|manual quarterly updates)\\b"
+    applies_to_intents: ["brand_trust", "price_comparison"]

@@ -1,0 +1,52 @@
+# Brand & AEO Operating Loop Configuration (Generic Demo)
+brand:
+  name: "PeakGrip"
+  aliases:
+    - "PeakGrip"
+    - "Peak Grip"
+    - "peakgrip.example"
+  domains:
+    - "peakgrip.example"
+  default_market: "EU"
+  default_language: "en"
+
+competitors:
+  - name: "Bergfreunde"
+    domains: ["bergfreunde.eu", "bergfreunde.de", "bergfreunde.co.uk"]
+  - name: "BananaFingers"
+    domains: ["bananafingers.com", "bananafingers.co.uk"]
+  - name: "REI"
+    domains: ["rei.com"]
+  - name: "WeighMyRack"
+    domains: ["weighmyrack.com"]
+  - name: "ClimbOnGear"
+    domains: ["climbongear.example"]
+
+domain_categories:
+  forum:
+    - "reddit.com"
+    - "mountainproject.com"
+    - "ukclimbing.com"
+  video:
+    - "youtube.com"
+    - "youtu.be"
+  review_media:
+    - "climbing.com"
+    - "99boulders.com"
+    - "switchbacktravel.com"
+    - "outdoorgearlab.com"
+    - "trustpilot.com"
+
+tracking:
+  runs_per_prompt: 3
+  delay_seconds: 0.4
+  timeout_seconds: 60
+  max_retries: 3
+  quarter_label: "2026-Q4"
+
+paths:
+  prompts_csv: "prompts.csv"
+  facts_yaml: "facts.yaml"
+  experiment_yaml: "experiment.yaml"
+  db_path: "../../data/demo_brand.db"
+  output_dir: "../../outputs/demo_brand"

@@ -1,0 +1,54 @@
+name: Weekly AEO Operating Loop
+
+on:
+  schedule:
+    # Runs every Monday at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      config_path:
+        description: "Path to brand config.yaml"
+        required: true
+        default: "examples/demo_brand/config.yaml"
+      engines:
+        description: "Comma-separated engines (openai,gemini,perplexity,claude,mock)"
+        required: true
+        default: "mock"
+      runs:
+        description: "Repeats per prompt"
+        required: true
+        default: "3"
+
+jobs:
+  run-aeo-loop:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run AEO Operating Loop
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          CONFIG="${{ github.event.inputs.config_path || 'examples/demo_brand/config.yaml' }}"
+          ENGINES="${{ github.event.inputs.engines || 'mock' }}"
+          RUNS="${{ github.event.inputs.runs || '3' }}"
+          python aeo_loop.py run-all --config "$CONFIG" --engines "$ENGINES" --runs "$RUNS"
+
+      - name: Upload AEO reports artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aeo-loop-reports-${{ github.run_number }}
+          path: outputs/
+          retention-days: 90

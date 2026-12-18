@@ -1,0 +1,12 @@
+# Controlled experiment configuration for `measure` (4-8 week test vs control).
+experiment:
+  name: "2026-Q4 Comparison & Buying Hub Upgrade"
+  description: "Upgraded comparison, budget hub, and fact pages for treatment prompts while holding matched control prompts unchanged."
+  treatment_cohort: "treatment"
+  control_cohort: "control"
+  # Leave blank to auto-split SQLite history into first half (pre) vs second half (post),
+  # or set explicit ISO timestamps (YYYY-MM-DD):
+  pre_start: ""
+  pre_end: ""
+  post_start: ""
+  post_end: ""
