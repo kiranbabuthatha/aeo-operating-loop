@@ -14,16 +14,16 @@ For the full methodology behind this toolkit, see the two-part series on [kiranb
 
 ## What It Automates
 
-| Loop Stage | Command | Outputs |
-| --- | --- | --- |
-| **0. Scaffold** | `python aeo_loop.py init --dir configs/local/mybrand --brand "MyBrand" --domain mybrand.com` | Starter `config.yaml`, `prompts.csv`, `facts.yaml`, `experiment.yaml` |
-| **1. Track** | `python aeo_loop.py track --config ... --engines openai,gemini,perplexity,claude --runs 3` | SQLite trend DB + `raw_runs.csv` / `.json` |
-| **1b. Ingest** | `python aeo_loop.py ingest --config ... --gsc-csv ... --ga4-csv ... --access-log ...` | Joins GSC Generative AI, GA4 AI referrals, and server-log AI bot hits (`OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `Googlebot`) |
-| **2. Diagnose** | `python aeo_loop.py diagnose --config ...` | Labels mentions, position, recommendation type, competitors, cited domains, fact-sheet violations, sentiment; outputs 6 KPIs, 4 Gap Types (`Missing`, `Wrong`, `Weak`, `Uncited`), Top 30 cited domains, and `weekly_diagnosis.md` |
-| **3. Fix** | `python aeo_loop.py plan-fixes --config ...` | Priority scores (`Demand × Value × Gap ÷ Effort` + automatic **P0 wrong-fact override**), Markdown Content Briefs (`outputs/briefs/*.md`), `engineering_tickets.md`, and `offsite_targets.csv` for Brand Marketing |
-| **3b. Agentic Audit** | `python aeo_loop.py audit-agentic --config ... --urls https://example.com/` | Runs or parses **Lighthouse Agentic Browsing** (`--only-categories=agentic-browsing`) fractional pass ratios across Accessibility Tree, CLS, WebMCP, `llms.txt`, and `ard-schema` |
-| **4. Measure** | `python aeo_loop.py measure --config ...` | 4–8 week **Treatment vs. Control** Difference-in-Differences experiment readout + 1-page `monthly_report.md` |
-| **Full Loop** | `python aeo_loop.py run-all --config ...` | Runs `track -> diagnose -> plan-fixes -> measure` (+ optional `--bq-project` / `--bq-dataset` BigQuery export) |
+| Stage | Subcommand | What It Produces |
+| :--- | :--- | :--- |
+| **00 · Setup** | `init` | Starter `config.yaml`, `prompts.csv`, `facts.yaml`, and `experiment.yaml` |
+| **01 · Track** | `track` | Multi-repeat AI answers stored in SQLite + `raw_runs.csv` / `.json` |
+| **01b · Ingest** | `ingest` | Joins GSC Generative AI CSVs, GA4 AI referrers, and server-log bot hits (`OAI-SearchBot`, `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `Googlebot`) |
+| **02 · Diagnose** | `diagnose` | 6 KPIs sliced by market/intent/funnel, 4 Gap Types (`Missing`, `Wrong`, `Weak`, `Uncited`), Top 30 cited domains, and `weekly_diagnosis.md` |
+| **03 · Fix** | `plan-fixes` | Priority scores (`Demand × Value × Gap ÷ Effort` + **P0 wrong-fact override**), `briefs/*.md`, `engineering_tickets.md`, and `offsite_targets.csv` |
+| **03b · Agentic** | `audit-agentic` | Runs/parses **Lighthouse Agentic Browsing** fractional pass ratios (A11y Tree, CLS, WebMCP, `llms.txt`, `ard-schema`) |
+| **04 · Measure** | `measure` | 4–8 week Treatment vs. Control DiD experiment readout + 1-page `monthly_report.md` |
+| **Full Loop** | `run-all` | Runs `track -> diagnose -> plan-fixes -> measure` (+ optional `--bq-project` / `--bq-dataset` BigQuery export) |
 
 ---
 
